@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="星穹防线 AETHER BASTION — 能源共振 × 机动指挥官的科幻塔防">
+<title>星穹防线 · AETHER BASTION</title>
+<link rel="icon" href="assets/atlas/icons.webp">
+<link rel="preload" as="image" href="assets/bg/void.jpg">
+<link rel="stylesheet" href="css/style.css?v=11">
+</head>
+<body>
+<svg class="svg-sprite" aria-hidden="true">
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.5-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.5 12c-2 4.3-9.5 9-9.5 9Z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2v9.6M9.4 9.3h4.2a2.1 2.1 0 0 1 0 4.2H9.4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+  <symbol id="i-fast" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 10.8 7.4-3.6M8.3 13.2l7.4 3.6"/></symbol>
+  <symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v3l2 1.5V18h3v2h4v-2h3v-3.5L19 13v-3a7 7 0 0 0-7-7Z"/><circle cx="9.2" cy="10.2" r="1.3"/><circle cx="14.8" cy="10.2" r="1.3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 15c3-5 6-5 9 0s6 5 9 0M3 9c3-5 6-5 9 0s6 5 9 0"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-crystal" viewBox="0 0 24 24"><path d="m12 2 6 5-1.5 11L12 22l-4.5-4L6 7l6-5Z"/><path d="M6 7l6 4 6-4M12 11v11"/></symbol>
+</svg>
+
+<canvas id="cv"></canvas>
+<div id="grain"></div>
+<div id="vignette"></div>
+
+<!-- ======== MENUS ======== -->
+<div id="menus">
+
+  <section id="scr-title" class="screen active">
+    <div class="top-tools">
+      <button class="icon-btn" id="btn-sound" title="音效"><svg><use href="#i-sound"/></svg></button>
+      <button class="icon-btn" id="btn-music" title="音乐"><svg><use href="#i-music"/></svg></button>
+    </div>
+
+    <div class="title-wrap">
+      <div class="title-mini">AETHER BASTION · 裂隙纪元</div>
+      <h1 class="logo">
+        <span class="logo-cn">星穹防线</span>
+        <span class="logo-en">AETHER&nbsp;BASTION</span>
+      </h1>
+      <p class="tagline">裂隙已开。用能源共振与机动指挥官，守住最后一座星穹核心。</p>
+
+      <div class="title-actions">
+        <button class="btn btn-primary btn-hero" id="btn-start">
+          <span class="btn-kicker">CAMPAIGN</span>
+          <span class="btn-label">开始征战</span>
+          <span class="btn-sub" id="title-progress">第 1 章 · 30 关待命</span>
+          <span class="btn-glow"></span>
+        </button>
+        <div class="title-side">
+          <button class="btn btn-glass" id="btn-daily">
+            <span class="dot dot-gold"></span>
+            <span class="btn-label small">每日挑战</span>
+            <span class="btn-sub" id="daily-state">今日未挑战</span>
+          </button>
+          <button class="btn btn-glass" id="btn-endless">
+            <span class="dot dot-cyan"></span>
+            <span class="btn-label small">无尽试炼</span>
+            <span class="btn-sub" id="endless-state">最佳 0 波</span>
+          </button>
+          <button class="btn btn-glass" id="btn-tech">
+            <span class="dot dot-violet"></span>
+            <span class="btn-label small">星穹科技</span>
+            <span class="btn-sub" id="tech-state">永久强化</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="title-stats">
+        <div><svg><use href="#i-star"/></svg><b id="stat-stars">0</b><span>/90 星</span></div>
+        <div><svg><use href="#i-crystal"/></svg><b id="stat-cores">0</b><span>星核</span></div>
+        <div><svg><use href="#i-wave"/></svg><b id="stat-best">0</b><span>无尽纪录</span></div>
+      </div>
+    </div>
+
+    <div class="title-foot">
+      <span>v1.0 · H5 / 微信 / 抖音 可嵌入</span>
+      <span class="hint">点击任意处启用音效</span>
+    </div>
+    <div class="rift-glow"></div>
+  </section>
+
+  <section id="scr-levels" class="screen">
+    <header class="page-head">
+      <button class="icon-btn" id="btn-levels-back"><svg><use href="#i-back"/></svg></button>
+      <div class="page-title">
+        <span class="kicker">CAMPAIGN</span>
+        <h2>星穹战役</h2>
+      </div>
+      <div class="res-chip"><svg><use href="#i-crystal"/></svg><b id="levels-cores">0</b></div>
+    </header>
+    <div class="chapter-tabs" id="chapter-tabs"></div>
+    <div class="chapter-banner" id="chapter-banner">
+      <div class="chapter-bg"></div>
+      <div class="chapter-info">
+        <span class="kicker" id="chapter-kicker">CHAPTER 01</span>
+        <h3 id="chapter-name">锈铁荒原</h3>
+        <p id="chapter-desc">在能源枯竭的废土上，架起第一道防线。</p>
+      </div>
+      <div class="chapter-stars"><svg><use href="#i-star"/></svg><b id="chapter-stars">0</b><span>/18</span></div>
+    </div>
+    <div class="level-grid" id="level-grid"></div>
+    <div class="hero-select" id="hero-select"></div>
+    <footer class="page-foot">
+      <span>通关前一章全部关卡以解锁下一章</span>
+      <div class="res-chip"><svg><use href="#i-star"/></svg><b id="levels-stars">0</b><span>/90</span></div>
+    </footer>
+  </section>
+
+  <section id="scr-tech" class="screen">
+    <header class="page-head">
+      <button class="icon-btn" id="btn-tech-back"><svg><use href="#i-back"/></svg></button>
+      <div class="page-title">
+        <span class="kicker">AETHER TECH</span>
+        <h2>星穹科技</h2>
+      </div>
+      <div class="res-chip"><svg><use href="#i-crystal"/></svg><b id="tech-cores">0</b></div>
+    </header>
+    <p class="tech-intro">用星核点亮永久科技。每一级都会作用于之后的所有战斗，失败不会损失星核。</p>
+    <div class="tech-list" id="tech-list"></div>
+    <footer class="page-foot"><span>推荐优先点满你最常用的两系</span></footer>
+  </section>
+</div>
+
+<!-- ======== GAME ======== -->
+<div id="game-ui" class="hidden">
+  <header id="hud-top">
+    <button class="icon-btn ghost" id="btn-pause"><svg><use href="#i-pause"/></svg></button>
+    <div class="hud-level">
+      <span class="kicker" id="hud-chapter">CHAPTER 01</span>
+      <b id="hud-level-name">荒原哨站</b>
+    </div>
+    <div class="hud-res">
+      <div class="stat" id="hud-lives"><svg><use href="#i-heart"/></svg><b>20</b></div>
+      <div class="stat gold" id="hud-coins"><svg><use href="#i-coin"/></svg><b>260</b></div>
+      <div class="stat wave" id="hud-wave"><svg><use href="#i-wave"/></svg><b>0/6</b></div>
+    </div>
+    <button class="icon-btn ghost" id="btn-speed" title="速度"><svg><use href="#i-fast"/></svg><span class="speed-label">1×</span></button>
+  </header>
+
+  <div id="boss-bar" class="hidden">
+    <div class="boss-name" id="boss-name">BOSS</div>
+    <div class="bar"><i id="boss-fill"></i><em id="boss-shield"></em></div>
+    <div class="boss-hp" id="boss-hp">100%</div>
+  </div>
+
+  <div id="mission-chip">
+    <span id="mission-mod">标准战场</span>
+  </div>
+
+  <div id="wave-panel">
+    <div class="wave-preview" id="wave-preview"></div>
+    <div class="wave-row">
+      <div id="hero-dock">
+        <button class="hero-portrait" id="hero-btn">
+          <img id="hero-img" alt="">
+          <span class="hero-ring"></span>
+          <span class="hero-hp"><i id="hero-hp-fill"></i></span>
+          <span class="hero-lv" id="hero-tag">铁卫</span>
+        </button>
+        <button class="ult-btn" id="ult-btn">
+          <img id="ult-img" alt="">
+          <span class="ult-cd" id="ult-cd"></span>
+          <span class="ult-ready">READY</span>
+        </button>
+      </div>
+      <div class="wave-timer">
+        <span class="kicker">NEXT WAVE</span>
+        <b id="wave-timer">00:10</b>
+      </div>
+      <button class="btn btn-wave" id="btn-wave">
+        <span id="wave-btn-label">提前召唤</span>
+        <span class="wave-bonus" id="wave-bonus">+0</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="tower-bar" class="dock">
+    <div class="dock-scroll" id="tower-list"></div>
+  </div>
+
+  <div id="selected-panel" class="hidden">
+    <button class="icon-btn close" id="panel-close"><svg><use href="#i-close"/></svg></button>
+    <div class="sp-head">
+      <div class="sp-icon"><img id="sp-img" alt=""></div>
+      <div class="sp-title">
+        <b id="sp-name">脉冲哨塔</b>
+        <span id="sp-level">Lv.1 · 物理</span>
+      </div>
+      <div class="sp-dps"><span>DPS</span><b id="sp-dps">20</b></div>
+    </div>
+    <div class="sp-stats" id="sp-stats"></div>
+    <div class="sp-actions" id="sp-actions"></div>
+    <div class="sp-branches hidden" id="sp-branches"></div>
+  </div>
+
+  <div id="hint-toast"></div>
+  <div id="combo-toast"></div>
+
+  <div id="overlay-pause" class="overlay hidden">
+    <div class="panel glass">
+      <span class="kicker">PAUSED</span>
+      <h3>战术暂停</h3>
+      <p class="muted" id="pause-sub">裂隙正在涌动</p>
+      <div class="panel-actions">
+        <button class="btn btn-primary" id="btn-resume">继续战斗</button>
+        <button class="btn btn-glass" id="btn-restart">重新开始</button>
+        <button class="btn btn-glass" id="btn-quit">退出关卡</button>
+      </div>
+      <div class="panel-toggles">
+        <button class="chip active" id="btn-tg-sound">音效</button>
+        <button class="chip active" id="btn-tg-music">音乐</button>
+        <button class="chip" id="btn-tg-shake">震动反馈</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay-result" class="overlay hidden">
+    <div class="panel glass result-panel">
+      <span class="kicker" id="result-kicker">VICTORY</span>
+      <h3 id="result-title">防线守住了</h3>
+      <div class="result-stars" id="result-stars">
+        <svg class="rstar" id="rs1"><use href="#i-star"/></svg>
+        <svg class="rstar" id="rs2"><use href="#i-star"/></svg>
+        <svg class="rstar" id="rs3"><use href="#i-star"/></svg>
+      </div>
+      <p id="result-sub" class="muted">星穹核心剩余 20 / 20</p>
+      <div class="result-rewards">
+        <div class="reward"><svg><use href="#i-crystal"/></svg><b id="reward-cores">+0</b><span>星核</span></div>
+        <div class="reward"><svg><use href="#i-skull"/></svg><b id="reward-kills">0</b><span>击杀</span></div>
+        <div class="reward"><svg><use href="#i-wave"/></svg><b id="reward-waves">0</b><span>波次</span></div>
+      </div>
+      <div class="panel-actions">
+        <button class="btn btn-primary" id="btn-next">下一关</button>
+        <button class="btn btn-glass" id="btn-retry">再战</button>
+        <button class="btn btn-glass" id="btn-share"><svg><use href="#i-share"/></svg>分享</button>
+        <button class="btn btn-ghost" id="btn-home">返回</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay-tutorial" class="hidden"></div>
+</div>
+
+<div id="rotate-hint">
+  <div class="rot"></div>
+  <b>请旋转至竖屏</b>
+  <span>本作采用竖屏战术视角<br>横屏手机体验会受影响</span>
+</div>
+<div id="toast-wrap"></div>
+<div id="boot">
+  <div class="boot-core"><span></span></div>
+  <div class="boot-text">正在唤醒星穹核心<span class="ellipsis"></span></div>
+</div>
+
+<script src="js/utils.js?v=11"></script>
+<script src="js/config.js?v=11"></script>
+<script src="js/save.js?v=11"></script>
+<script src="js/audio.js?v=11"></script>
+<script src="js/assets.js?v=11"></script>
+<script src="js/game.js?v=11"></script>
+<script src="js/render.js?v=11"></script>
+<script src="js/platform.js?v=11"></script>
+<script src="js/ui.js?v=11"></script>
+<script src="js/main.js?v=11"></script>
+</body>
+</html>

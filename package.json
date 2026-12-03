@@ -1,0 +1,10 @@
+{
+  "name": "aether-bastion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "星穹防线 · 科幻能源共振塔防（H5 / 微信 / 抖音 WebView）",
+  "scripts": {
+    "start": "node server.js",
+    "slice": "python3 tools/slice_assets.py"
+  }
+}
